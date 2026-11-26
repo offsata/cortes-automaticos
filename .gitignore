@@ -1,0 +1,16 @@
+﻿entrada/
+saida/
+processados/
+tmp/
+execucao.log
+*.mkv
+*.mp4
+*.wav
+*.png
+__pycache__/
+build/
+dist/
+*.spec
+filtro.txt
+arial.ttf
+arialbd.ttf
