@@ -16,7 +16,8 @@ from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 from faster_whisper import WhisperModel
 
-BASE = Path(__file__).resolve().parent
+BASE = Path(sys.executable).resolve().parent if getattr(sys, "frozen", False) else Path(__file__).resolve().parent
+
 CFG = json.loads((BASE / "config.json").read_text(encoding="utf-8"))
 ENTRADA = (BASE / CFG["pasta_entrada"]).resolve()
 SAIDA = (BASE / CFG["pasta_saida"]).resolve()
