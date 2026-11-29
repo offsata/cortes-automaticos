@@ -1,0 +1,5 @@
+[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=25:10,eq=brightness=-0.10:saturation=0.70[fundo];
+[0:v]crop=796:530:3031:930,scale=900:540:force_original_aspect_ratio=decrease[cam];
+[0:v]scale=-2:1280,crop=1080:1280[jogo];
+[fundo][cam]overlay=(main_w-overlay_w)/2:60[t1];
+[t1][jogo]overlay=0:640[v]

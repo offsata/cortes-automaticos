@@ -1,0 +1,46 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Padrao,Arial,84,&H00FFFFFF,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,6,1,2,60,60,320,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.50,Padrao,,0,0,0,,Os menus do
+Dialogue: 0,0:00:00.50,0:00:01.64,Padrao,,0,0,0,,GTA 6 abrindo
+Dialogue: 0,0:00:01.64,0:00:02.78,Padrao,,0,0,0,,no Windows, idioma,
+Dialogue: 0,0:00:02.96,0:00:04.42,Padrao,,0,0,0,,legenda, brilho, termos
+Dialogue: 0,0:00:04.42,0:00:05.30,Padrao,,0,0,0,,da Rockstar, só
+Dialogue: 0,0:00:05.30,0:00:05.96,Padrao,,0,0,0,,que quando aperta
+Dialogue: 0,0:00:05.96,0:00:06.60,Padrao,,0,0,0,,pra iniciar o
+Dialogue: 0,0:00:06.60,0:00:07.76,Padrao,,0,0,0,,jogo, acontece uma
+Dialogue: 0,0:00:07.76,0:00:08.84,Padrao,,0,0,0,,coisinha. Ainda não
+Dialogue: 0,0:00:08.84,0:00:09.48,Padrao,,0,0,0,,abre, só que
+Dialogue: 0,0:00:09.48,0:00:09.84,Padrao,,0,0,0,,tem um ponto,
+Dialogue: 0,0:00:10.02,0:00:10.84,Padrao,,0,0,0,,esse arquivo saiu,
+Dialogue: 0,0:00:10.92,0:00:11.38,Padrao,,0,0,0,,tem cerca de
+Dialogue: 0,0:00:11.38,0:00:12.52,Padrao,,0,0,0,,4 horas e
+Dialogue: 0,0:00:12.52,0:00:13.40,Padrao,,0,0,0,,já tão chegando
+Dialogue: 0,0:00:13.40,0:00:14.16,Padrao,,0,0,0,,no menu do
+Dialogue: 0,0:00:14.16,0:00:15.36,Padrao,,0,0,0,,jogo. Provavelmente até
+Dialogue: 0,0:00:15.36,0:00:16.18,Padrao,,0,0,0,,amanhã já vão
+Dialogue: 0,0:00:16.18,0:00:16.78,Padrao,,0,0,0,,tá chegando no
+Dialogue: 0,0:00:16.78,0:00:17.70,Padrao,,0,0,0,,prólogo. E em
+Dialogue: 0,0:00:17.70,0:00:19.08,Padrao,,0,0,0,,uma semana, provavelmente
+Dialogue: 0,0:00:19.08,0:00:19.64,Padrao,,0,0,0,,a gente tenha
+Dialogue: 0,0:00:19.64,0:00:21.08,Padrao,,0,0,0,,totalmente jogável o
+Dialogue: 0,0:00:21.08,0:00:22.08,Padrao,,0,0,0,,GTA 6 no
+Dialogue: 0,0:00:22.08,0:00:23.12,Padrao,,0,0,0,,computador. Se você
+Dialogue: 0,0:00:23.12,0:00:23.54,Padrao,,0,0,0,,não viu o
+Dialogue: 0,0:00:23.54,0:00:24.16,Padrao,,0,0,0,,vídeo de ontem,
+Dialogue: 0,0:00:24.24,0:00:25.22,Padrao,,0,0,0,,na semana passada
+Dialogue: 0,0:00:25.22,0:00:26.28,Padrao,,0,0,0,,o grupo Cyberlink
+Dialogue: 0,0:00:26.28,0:00:28.00,Padrao,,0,0,0,,vazou 209 GB
+Dialogue: 0,0:00:28.00,0:00:28.88,Padrao,,0,0,0,,da versão do
+Dialogue: 0,0:00:28.88,0:00:30.04,Padrao,,0,0,0,,Xbox do GTA
+Dialogue: 0,0:00:30.04,0:00:30.44,Padrao,,0,0,0,,6.

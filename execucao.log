@@ -1,0 +1,468 @@
+2026-11-25 20:33:54,771 INFO Carregando modelo Whisper (small)...
+2026-11-25 20:33:55,188 INFO HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-11-25 20:33:55,332 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-25 20:33:55,484 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/tree/536b0662742c02347bc0e980a01041f333bce120?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-25 20:33:55,690 INFO HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:33:55,691 WARNING Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-11-25 20:33:55,706 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/config.json?%2FSystran%2Ffaster-whisper-small%2Fresolve%2F536b0662742c02347bc0e980a01041f333bce120%2Fconfig.json=&etag=%22e5047537059bd8f182d9ca64c470201585015187%22 "HTTP/1.1 200 OK"
+2026-11-25 20:33:55,718 INFO HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:33:55,725 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/config.json?%2FSystran%2Ffaster-whisper-small%2Fresolve%2F536b0662742c02347bc0e980a01041f333bce120%2Fconfig.json=&etag=%22e5047537059bd8f182d9ca64c470201585015187%22 "HTTP/1.1 200 OK"
+2026-11-25 20:33:55,734 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt?%2FSystran%2Ffaster-whisper-small%2Fresolve%2F536b0662742c02347bc0e980a01041f333bce120%2Fvocabulary.txt=&etag=%22c9074644d9d1205686f16d411564729461324b75%22 "HTTP/1.1 200 OK"
+2026-11-25 20:33:55,734 INFO HTTP Request: HEAD https://huggingface.co/Systran/faster-whisper-small/resolve/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-25 20:33:55,749 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json?%2FSystran%2Ffaster-whisper-small%2Fresolve%2F536b0662742c02347bc0e980a01041f333bce120%2Ftokenizer.json=&etag=%227818adb6de9fa3064d3ff81226fdd675be1f6344%22 "HTTP/1.1 200 OK"
+2026-11-25 20:33:55,753 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/vocabulary.txt?%2FSystran%2Ffaster-whisper-small%2Fresolve%2F536b0662742c02347bc0e980a01041f333bce120%2Fvocabulary.txt=&etag=%22c9074644d9d1205686f16d411564729461324b75%22 "HTTP/1.1 200 OK"
+2026-11-25 20:33:55,760 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/xet-read-token/536b0662742c02347bc0e980a01041f333bce120 "HTTP/1.1 200 OK"
+2026-11-25 20:33:55,766 INFO HTTP Request: GET https://huggingface.co/api/resolve-cache/models/Systran/faster-whisper-small/536b0662742c02347bc0e980a01041f333bce120/tokenizer.json?%2FSystran%2Ffaster-whisper-small%2Fresolve%2F536b0662742c02347bc0e980a01041f333bce120%2Ftokenizer.json=&etag=%227818adb6de9fa3064d3ff81226fdd675be1f6344%22 "HTTP/1.1 200 OK"
+2026-11-25 20:34:07,366 INFO [1/1] GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm
+2026-11-25 20:34:07,367 INFO Extraindo áudio...
+2026-11-25 20:34:07,949 INFO Transcrevendo...
+2026-11-25 20:34:07,950 ERROR Falha em GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm: open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "e:\cortes_automaticos\cortes.py", line 311, in main
+    n = processar_video(v, modelo)
+  File "e:\cortes_automaticos\cortes.py", line 260, in processar_video
+    segs, palavras = transcrever(modelo, wav)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "e:\cortes_automaticos\cortes.py", line 69, in transcrever
+    segmentos, _ = modelo.transcribe(
+                   ~~~~~~~~~~~~~~~~~^
+        str(wav), language=CFG["idioma"], word_timestamps=True, vad_filter=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\site-packages\faster_whisper\transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\site-packages\faster_whisper\audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+2026-11-25 20:34:07,952 INFO Concluído: 0 vídeo(s) processado(s), 1 com erro.
+2026-11-25 20:35:26,770 INFO Carregando modelo Whisper (small)...
+2026-11-25 20:35:27,169 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-25 20:35:27,793 INFO [1/1] GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm
+2026-11-25 20:35:27,794 INFO Extraindo áudio...
+2026-11-25 20:35:28,374 INFO Transcrevendo...
+2026-11-25 20:35:28,375 ERROR Falha em GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm: open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "e:\cortes_automaticos\cortes.py", line 311, in main
+    n = processar_video(v, modelo)
+  File "e:\cortes_automaticos\cortes.py", line 260, in processar_video
+    segs, palavras = transcrever(modelo, wav)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "e:\cortes_automaticos\cortes.py", line 69, in transcrever
+    segmentos, _ = modelo.transcribe(
+                   ~~~~~~~~~~~~~~~~~^
+        str(wav), language=CFG["idioma"], word_timestamps=True, vad_filter=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\site-packages\faster_whisper\transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\site-packages\faster_whisper\audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+2026-11-25 20:35:28,377 INFO Concluído: 0 vídeo(s) processado(s), 1 com erro.
+2026-11-25 20:37:07,761 INFO Carregando modelo Whisper (small)...
+2026-11-25 20:37:08,144 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-25 20:37:08,823 INFO [1/1] GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm
+2026-11-25 20:37:08,824 INFO Extraindo áudio...
+2026-11-25 20:37:09,396 INFO Transcrevendo...
+2026-11-25 20:37:09,397 ERROR Falha em GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm: open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "e:\cortes_automaticos\cortes.py", line 311, in main
+    n = processar_video(v, modelo)
+  File "e:\cortes_automaticos\cortes.py", line 260, in processar_video
+    segs, palavras = transcrever(modelo, wav)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "e:\cortes_automaticos\cortes.py", line 69, in transcrever
+    segmentos, _ = modelo.transcribe(
+                   ~~~~~~~~~~~~~~~~~^
+        str(wav), language=CFG["idioma"], word_timestamps=True, vad_filter=True
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\site-packages\faster_whisper\transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\site-packages\faster_whisper\audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+2026-11-25 20:37:09,399 INFO Concluído: 0 vídeo(s) processado(s), 1 com erro.
+2026-11-25 20:38:11,341 INFO Carregando modelo Whisper (small)...
+2026-11-25 20:38:11,743 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-25 20:38:12,392 INFO [1/1] GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm
+2026-11-25 20:38:12,392 INFO Extraindo áudio...
+2026-11-25 20:38:13,015 INFO Transcrevendo...
+2026-11-25 20:38:13,026 INFO Processing audio with duration 06:21.678
+2026-11-25 20:38:13,494 INFO VAD filter removed 00:00.000 of audio
+2026-11-25 20:38:28,199 INFO Carregando modelo Whisper (small)...
+2026-11-25 20:38:28,572 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-25 20:38:29,199 INFO [1/1] GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm
+2026-11-25 20:38:29,199 INFO Extraindo áudio...
+2026-11-25 20:38:29,787 INFO Transcrevendo...
+2026-11-25 20:38:29,798 INFO Processing audio with duration 06:21.678
+2026-11-25 20:38:30,198 INFO VAD filter removed 00:00.000 of audio
+2026-11-25 20:39:59,697 INFO Analisando rostos...
+2026-11-25 20:40:17,083 INFO Renderizando corte 1/2
+2026-11-25 20:40:17,116 ERROR Falha em GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm: Command '['ffmpeg', '-y', '-loglevel', 'error', '-ss', '11.140', '-i', 'E:\\cortes_automaticos\\entrada\\GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm', '-t', '30.440', '-vf', 'crop=608:1080:736:0,scale=1080:1920:flags=lanczos,ass=legenda_GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g]_1.ass', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', 'E:\\cortes_automaticos\\saida\\GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g]\\corte_01.mp4']' returned non-zero exit status 4294967274.
+Traceback (most recent call last):
+  File "e:\cortes_automaticos\cortes.py", line 319, in main
+    n = processar_video(v, modelo)
+  File "e:\cortes_automaticos\cortes.py", line 286, in processar_video
+    renderizar_corte(video, mp4, ass, geo, c["inicio"], c["duracao"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "e:\cortes_automaticos\cortes.py", line 172, in renderizar_corte
+    subprocess.run(cmd, check=True, cwd=str(ass.parent))
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['ffmpeg', '-y', '-loglevel', 'error', '-ss', '11.140', '-i', 'E:\\cortes_automaticos\\entrada\\GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm', '-t', '30.440', '-vf', 'crop=608:1080:736:0,scale=1080:1920:flags=lanczos,ass=legenda_GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g]_1.ass', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', 'E:\\cortes_automaticos\\saida\\GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g]\\corte_01.mp4']' returned non-zero exit status 4294967274.
+2026-11-25 20:40:17,130 INFO Concluído: 0 vídeo(s) processado(s), 1 com erro.
+2026-11-25 20:41:42,188 INFO Carregando modelo Whisper (small)...
+2026-11-25 20:41:42,591 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-25 20:41:43,224 INFO [1/1] GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm
+2026-11-25 20:41:43,224 INFO Extraindo áudio...
+2026-11-25 20:41:43,819 INFO Transcrevendo...
+2026-11-25 20:41:43,828 INFO Processing audio with duration 06:21.678
+2026-11-25 20:41:44,224 INFO VAD filter removed 00:00.000 of audio
+2026-11-25 20:41:50,788 INFO Carregando modelo Whisper (small)...
+2026-11-25 20:41:51,149 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-25 20:41:51,762 INFO [1/1] GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm
+2026-11-25 20:41:51,762 INFO Extraindo áudio...
+2026-11-25 20:41:52,329 INFO Transcrevendo...
+2026-11-25 20:41:52,339 INFO Processing audio with duration 06:21.678
+2026-11-25 20:41:52,734 INFO VAD filter removed 00:00.000 of audio
+2026-11-25 20:43:24,510 INFO Analisando rostos...
+2026-11-25 20:43:41,109 INFO Renderizando corte 1/2
+2026-11-25 20:43:44,203 INFO Renderizando corte 2/2
+2026-11-25 20:43:52,159 INFO    2 corte(s) gerado(s)
+2026-11-25 20:43:52,159 INFO Concluído: 1 vídeo(s) processado(s), 0 com erro.
+2026-11-25 20:49:43,240 INFO Carregando modelo Whisper (small)...
+2026-11-25 20:49:43,649 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-25 20:49:44,251 INFO [1/1] GTA 6 JÁ ABRE no PC GAMER!! (Soltaram o EXECUTÁVEL) [g7dK5dcRW9g].webm
+2026-11-25 20:49:44,252 INFO Extraindo áudio...
+2026-11-25 20:49:44,832 INFO Transcrevendo...
+2026-11-25 20:49:44,843 INFO Processing audio with duration 06:21.678
+2026-11-25 20:49:45,319 INFO VAD filter removed 00:00.000 of audio
+2026-11-25 20:51:17,164 INFO Analisando rostos...
+2026-11-25 20:51:34,150 INFO Renderizando corte 1/5
+2026-11-25 20:51:37,197 INFO Renderizando corte 2/5
+2026-11-25 20:51:45,702 INFO Renderizando corte 3/5
+2026-11-25 20:51:49,398 INFO Renderizando corte 4/5
+2026-11-25 20:51:52,646 INFO Renderizando corte 5/5
+2026-11-25 20:51:56,837 INFO    5 corte(s) gerado(s)
+2026-11-25 20:51:56,837 INFO Concluído: 1 vídeo(s) processado(s), 0 com erro.
+2026-11-25 21:18:00,910 INFO Carregando modelo Whisper (small)...
+2026-11-25 21:18:01,604 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-25 21:18:02,667 INFO [1/3] parte_00.mkv
+2026-11-25 21:18:02,668 INFO Extraindo áudio...
+2026-11-25 21:18:35,749 INFO Transcrevendo...
+2026-11-25 21:18:35,879 INFO Processing audio with duration 01:00:02.434
+2026-11-25 21:18:42,086 INFO VAD filter removed 12:41.666 of audio
+2026-11-25 21:29:40,244 INFO Analisando rostos...
+2026-11-25 22:41:42,728 INFO Renderizando corte 1/10
+2026-11-25 22:41:51,218 INFO Renderizando corte 2/10
+2026-11-25 22:42:03,635 INFO Renderizando corte 3/10
+2026-11-25 22:42:12,450 INFO Renderizando corte 4/10
+2026-11-25 22:42:23,234 INFO Renderizando corte 5/10
+2026-11-25 22:42:36,405 INFO Renderizando corte 6/10
+2026-11-25 22:42:44,787 INFO Renderizando corte 7/10
+2026-11-25 22:42:53,692 INFO Renderizando corte 8/10
+2026-11-25 22:43:02,862 INFO Renderizando corte 9/10
+2026-11-25 22:43:13,857 INFO Renderizando corte 10/10
+2026-11-25 22:43:25,038 INFO    10 corte(s) gerado(s)
+2026-11-25 22:43:25,040 INFO [2/3] parte_01.mkv
+2026-11-25 22:43:25,040 INFO Extraindo áudio...
+2026-11-25 22:44:03,173 INFO Transcrevendo...
+2026-11-25 22:44:03,298 INFO Processing audio with duration 01:00:00.094
+2026-11-25 22:44:09,910 INFO VAD filter removed 16:41.552 of audio
+2026-11-25 23:42:12,775 INFO Carregando modelo Whisper (small)...
+2026-11-25 23:42:13,295 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-25 23:42:14,250 INFO [1/1] parte_00.mkv
+2026-11-25 23:42:14,251 INFO Extraindo áudio...
+2026-11-25 23:42:46,216 INFO Transcrevendo...
+2026-11-25 23:42:46,345 INFO Processing audio with duration 01:00:02.434
+2026-11-25 23:42:51,784 INFO VAD filter removed 12:41.666 of audio
+2026-11-25 23:49:22,640 INFO Renderizando 5 corte(s) com 2 worker(s)...
+2026-11-25 23:50:44,799 INFO    Corte 01 concluído
+2026-11-25 23:51:20,286 INFO    Corte 02 concluído
+2026-11-25 23:52:18,774 INFO    Corte 03 concluído
+2026-11-25 23:52:38,182 INFO    Corte 04 concluído
+2026-11-25 23:53:44,946 INFO    Corte 05 concluído
+2026-11-25 23:53:44,970 INFO Tempos: áudio: 31.8s | transcrição: 396.4s | seleção: 0.2s | renderização: 262.3s | total: 690.7s
+2026-11-25 23:53:44,979 INFO    5 corte(s) gerado(s)
+2026-11-25 23:53:44,980 INFO Concluído: 1 vídeo(s) processado(s), 0 com erro.
+2026-11-26 00:04:14,351 INFO Carregando modelo Whisper (small)...
+2026-11-26 00:04:14,736 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 00:04:15,386 INFO [1/1] parte_00.mkv
+2026-11-26 00:04:15,386 INFO Extraindo áudio...
+2026-11-26 00:04:19,798 INFO Transcrevendo...
+2026-11-26 00:04:19,896 INFO Processing audio with duration 01:00:02.434
+2026-11-26 00:04:26,137 INFO VAD filter removed 12:41.666 of audio
+2026-11-26 00:12:44,015 INFO Renderizando 10 corte(s) com 2 worker(s)...
+2026-11-26 00:12:44,427 ERROR Falha em parte_00.mkv: name 'ass' is not defined
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\process.py", line 253, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "E:\cortes_automaticos\cortes.py", line 186, in renderizar_corte
+    subprocess.run(cmd, check=True, cwd=str(ass.parent))
+                                            ^^^
+NameError: name 'ass' is not defined. Did you mean: 'abs'?
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "E:\cortes_automaticos\cortes.py", line 384, in main
+    n = processar_video(v, modelo)
+  File "E:\cortes_automaticos\cortes.py", line 317, in processar_video
+    f.result()
+    ~~~~~~~~^^
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+NameError: name 'ass' is not defined
+2026-11-26 00:12:44,433 INFO Concluído: 0 vídeo(s) processado(s), 1 com erro.
+2026-11-26 00:14:41,182 INFO Carregando modelo Whisper (small)...
+2026-11-26 00:14:41,573 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 00:14:42,187 INFO [1/1] parte_00.mkv
+2026-11-26 00:14:42,188 INFO Extraindo áudio...
+2026-11-26 00:14:46,563 INFO Transcrevendo...
+2026-11-26 00:14:46,661 INFO Processing audio with duration 01:00:02.434
+2026-11-26 00:14:52,695 INFO VAD filter removed 12:41.666 of audio
+2026-11-26 00:21:45,216 INFO Renderizando 9 corte(s) com 2 worker(s)...
+2026-11-26 00:23:17,559 INFO    Corte 01 concluído
+2026-11-26 00:23:56,279 INFO    Corte 02 concluído
+2026-11-26 00:24:34,993 INFO    Corte 03 concluído
+2026-11-26 00:25:51,891 INFO    Corte 04 concluído
+2026-11-26 00:26:08,039 INFO    Corte 05 concluído
+2026-11-26 00:27:15,315 INFO    Corte 07 concluído
+2026-11-26 00:27:28,545 INFO    Corte 06 concluído
+2026-11-26 00:28:35,098 INFO    Corte 08 concluído
+2026-11-26 00:28:59,971 INFO    Corte 09 concluído
+2026-11-26 00:28:59,997 INFO Tempos: áudio: 4.2s | transcrição: 418.6s | seleção: 0.2s | renderização: 434.8s | total: 857.8s
+2026-11-26 00:29:00,007 INFO    9 corte(s) gerado(s)
+2026-11-26 00:29:00,007 INFO Concluído: 1 vídeo(s) processado(s), 0 com erro.
+2026-11-26 01:43:50,673 INFO Carregando modelo Whisper (small)...
+2026-11-26 01:43:51,091 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 01:43:51,764 INFO [1/1] parte_00.mkv
+2026-11-26 01:43:51,765 INFO Extraindo áudio...
+2026-11-26 01:43:51,765 ERROR Falha em parte_00.mkv: name 'extrair_audio' is not defined
+Traceback (most recent call last):
+  File "E:\cortes_automaticos\cortes.py", line 294, in main
+    n = processar_video(v, modelo)
+  File "E:\cortes_automaticos\cortes.py", line 212, in processar_video
+    extrair_audio(video, wav)
+    ^^^^^^^^^^^^^
+NameError: name 'extrair_audio' is not defined
+2026-11-26 01:43:51,769 INFO Concluído: 0 vídeo(s) processado(s), 1 com erro.
+2026-11-26 01:44:39,466 INFO Carregando modelo Whisper (small)...
+2026-11-26 01:44:39,835 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 01:44:40,476 INFO [1/1] parte_00.mkv
+2026-11-26 01:44:40,477 INFO Extraindo áudio...
+2026-11-26 01:44:40,478 ERROR Falha em parte_00.mkv: name 'extrair_audio' is not defined
+Traceback (most recent call last):
+  File "E:\cortes_automaticos\cortes.py", line 294, in main
+    n = processar_video(v, modelo)
+  File "E:\cortes_automaticos\cortes.py", line 212, in processar_video
+    extrair_audio(video, wav)
+    ^^^^^^^^^^^^^
+NameError: name 'extrair_audio' is not defined
+2026-11-26 01:44:40,481 INFO Concluído: 0 vídeo(s) processado(s), 1 com erro.
+2026-11-26 01:51:40,316 INFO Carregando modelo Whisper (small)...
+2026-11-26 01:51:40,706 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 01:51:41,352 INFO [1/1] parte_00.mkv
+2026-11-26 01:51:41,352 INFO Extraindo áudio...
+2026-11-26 01:51:45,654 INFO Transcrevendo...
+2026-11-26 01:51:45,661 ERROR Falha em parte_00.mkv: open() got an unexpected keyword argument 'metadata_errors'
+Traceback (most recent call last):
+  File "E:\cortes_automaticos\cortes.py", line 333, in main
+    n = processar_video(v, modelo)
+  File "E:\cortes_automaticos\cortes.py", line 259, in processar_video
+    segs, palavras = transcrever(modelo, wav)
+                     ~~~~~~~~~~~^^^^^^^^^^^^^
+  File "E:\cortes_automaticos\cortes.py", line 76, in transcrever
+    segmentos, _ = modelo.transcribe(
+                   ~~~~~~~~~~~~~~~~~^
+        str(wav),
+        ^^^^^^^^^
+    ...<2 lines>...
+        word_timestamps=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\site-packages\faster_whisper\transcribe.py", line 876, in transcribe
+    audio = decode_audio(audio, sampling_rate=sampling_rate)
+  File "C:\Users\kaiq\AppData\Local\Programs\Python\Python313\Lib\site-packages\faster_whisper\audio.py", line 46, in decode_audio
+    with av.open(input_file, mode="r", metadata_errors="ignore") as container:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "av/container/core.py", line 479, in av.container.core.open
+    def open(
+TypeError: open() got an unexpected keyword argument 'metadata_errors'
+2026-11-26 01:51:45,680 INFO Concluído: 0 vídeo(s) processado(s), 1 com erro.
+2026-11-26 01:53:02,342 INFO Carregando modelo Whisper (small)...
+2026-11-26 01:53:02,725 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 01:53:03,394 INFO [1/1] parte_00.mkv
+2026-11-26 01:53:03,395 INFO Extraindo áudio...
+2026-11-26 01:53:07,722 INFO Transcrevendo...
+2026-11-26 01:53:07,847 INFO Processing audio with duration 01:00:02.434
+2026-11-26 02:01:06,795 INFO Renderizando 10 corte(s) com 2 worker(s)...
+2026-11-26 02:01:34,849 INFO    Corte 02 concluído
+2026-11-26 02:01:46,602 INFO    Corte 01 concluído
+2026-11-26 02:02:09,533 INFO    Corte 03 concluído
+2026-11-26 02:02:14,151 INFO    Corte 04 concluído
+2026-11-26 02:02:36,678 INFO    Corte 05 concluído
+2026-11-26 02:02:42,190 INFO    Corte 06 concluído
+2026-11-26 02:03:18,958 INFO    Corte 08 concluído
+2026-11-26 02:03:20,451 INFO    Corte 07 concluído
+2026-11-26 02:03:48,809 INFO    Corte 09 concluído
+2026-11-26 02:03:52,157 INFO    Corte 10 concluído
+2026-11-26 02:03:52,184 INFO Tempos: áudio: 4.2s | transcrição: 479.0s | seleção: 0.2s | renderização: 165.4s | total: 648.8s
+2026-11-26 02:03:52,194 INFO    10 corte(s) gerado(s)
+2026-11-26 02:03:52,194 INFO Concluído: 1 vídeo(s) processado(s), 0 com erro.
+2026-11-26 02:18:25,610 INFO Carregando modelo Whisper (small)...
+2026-11-26 02:18:25,993 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 02:18:26,638 INFO [1/1] parte_01.mkv
+2026-11-26 02:18:26,638 INFO Extraindo áudio...
+2026-11-26 02:18:51,610 INFO Transcrevendo...
+2026-11-26 02:18:51,708 INFO Processing audio with duration 01:00:00.094
+2026-11-26 02:24:02,858 INFO Renderizando 3 corte(s) com 2 worker(s)...
+2026-11-26 02:24:28,421 INFO    Corte 02 concluído
+2026-11-26 02:24:31,423 INFO    Corte 01 concluído
+2026-11-26 02:24:42,796 INFO    Corte 03 concluído
+2026-11-26 02:24:42,823 INFO Tempos: áudio: 24.8s | transcrição: 311.4s | seleção: 0.1s | renderização: 40.0s | total: 376.2s
+2026-11-26 02:24:42,832 INFO    3 corte(s) gerado(s)
+2026-11-26 02:24:42,832 INFO Concluído: 1 vídeo(s) processado(s), 0 com erro.
+2026-11-26 02:36:17,946 INFO Carregando modelo Whisper (small)...
+2026-11-26 02:36:18,333 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 02:36:18,964 INFO [1/1] parte_01.mkv
+2026-11-26 02:36:18,965 INFO Extraindo áudio...
+2026-11-26 02:36:23,402 INFO Transcrevendo...
+2026-11-26 02:36:23,511 INFO Processing audio with duration 01:00:00.094
+2026-11-26 02:42:56,394 INFO Renderizando 7 corte(s) com 2 worker(s)...
+2026-11-26 02:43:23,759 INFO    Corte 01 concluído
+2026-11-26 02:43:25,646 INFO    Corte 02 concluído
+2026-11-26 02:43:52,604 INFO    Corte 04 concluído
+2026-11-26 02:44:04,309 INFO    Corte 03 concluído
+2026-11-26 02:44:31,020 INFO    Corte 06 concluído
+2026-11-26 02:44:54,572 INFO    Corte 05 concluído
+2026-11-26 02:44:55,460 INFO    Corte 07 concluído
+2026-11-26 02:44:55,489 INFO Tempos: áudio: 4.3s | transcrição: 393.1s | seleção: 0.1s | renderização: 119.1s | total: 516.5s
+2026-11-26 02:44:55,499 INFO    7 corte(s) gerado(s)
+2026-11-26 02:44:55,500 INFO Concluído: 1 vídeo(s) processado(s), 0 com erro.
+2026-11-26 02:48:31,013 INFO Carregando modelo Whisper (small)...
+2026-11-26 02:48:31,400 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 02:48:32,013 INFO [1/1] parte_02.mkv
+2026-11-26 02:48:32,013 INFO Extraindo áudio...
+2026-11-26 02:49:03,044 INFO Transcrevendo...
+2026-11-26 02:49:03,140 INFO Processing audio with duration 58:28.884
+2026-11-26 02:54:20,693 INFO Renderizando 5 corte(s) com 2 worker(s)...
+2026-11-26 02:54:49,479 INFO    Corte 01 concluído
+2026-11-26 02:54:54,862 INFO    Corte 02 concluído
+2026-11-26 02:55:20,243 INFO    Corte 03 concluído
+2026-11-26 02:55:22,618 INFO    Corte 04 concluído
+2026-11-26 02:55:35,485 INFO    Corte 05 concluído
+2026-11-26 02:55:35,520 INFO Tempos: áudio: 30.9s | transcrição: 317.7s | seleção: 0.1s | renderização: 74.8s | total: 423.5s
+2026-11-26 02:55:35,530 INFO    5 corte(s) gerado(s)
+2026-11-26 02:55:35,531 INFO Concluído: 1 vídeo(s) processado(s), 0 com erro.
+2026-11-26 04:04:44,682 INFO Carregando modelo Whisper (small)...
+2026-11-26 04:04:45,111 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 04:04:46,023 INFO [1/1] CAÇANDO TESOURO! - GRAND THEFT AUTO 6 - Parte 2 [yWvnOWILFk0].webm
+2026-11-26 04:04:46,024 INFO Extraindo áudio...
+2026-11-26 04:05:09,773 INFO Carregando modelo Whisper (small)...
+2026-11-26 04:05:10,131 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 04:05:10,753 INFO [1/1] CAÇANDO TESOURO! - GRAND THEFT AUTO 6 - Parte 2 [yWvnOWILFk0].webm
+2026-11-26 04:05:10,753 INFO Extraindo áudio...
+2026-11-26 04:05:40,838 INFO Transcrevendo...
+2026-11-26 04:05:41,123 INFO Processing audio with duration 02:05:35.957
+2026-11-26 04:21:14,429 INFO Renderizando 14 corte(s) com 2 worker(s)...
+2026-11-26 04:21:46,347 INFO    Corte 02 concluído
+2026-11-26 04:21:59,988 INFO    Corte 01 concluído
+2026-11-26 04:22:16,585 INFO    Corte 03 concluído
+2026-11-26 04:22:29,209 INFO    Corte 04 concluído
+2026-11-26 04:22:45,246 INFO    Corte 05 concluído
+2026-11-26 04:22:59,070 INFO    Corte 06 concluído
+2026-11-26 04:23:12,240 INFO    Corte 07 concluído
+2026-11-26 04:23:36,979 INFO    Corte 08 concluído
+2026-11-26 04:23:39,973 INFO    Corte 09 concluído
+2026-11-26 04:24:09,869 INFO    Corte 11 concluído
+2026-11-26 04:24:27,680 INFO    Corte 10 concluído
+2026-11-26 04:24:48,133 INFO    Corte 12 concluído
+2026-11-26 04:25:15,655 INFO    Corte 13 concluído
+2026-11-26 04:25:16,967 INFO    Corte 14 concluído
+2026-11-26 04:25:17,057 INFO Tempos: áudio: 29.7s | transcrição: 933.8s | seleção: 0.1s | renderização: 242.6s | total: 1206.3s
+2026-11-26 04:25:17,164 INFO    14 corte(s) gerado(s)
+2026-11-26 04:25:17,165 INFO Concluído: 1 vídeo(s) processado(s), 0 com erro.
+2026-11-26 16:59:39,326 INFO Carregando modelo Whisper (small)...
+2026-11-26 16:59:40,061 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 16:59:41,021 INFO [1/1] REENCONTRO! - GRAND THEFT AUTO 6 - Parte 3 [73gQIRINr_g].webm
+2026-11-26 16:59:41,022 INFO Extraindo áudio...
+2026-11-26 17:01:06,405 INFO Transcrevendo...
+2026-11-26 17:01:06,603 INFO Processing audio with duration 02:14:25.920
+2026-11-26 17:15:47,985 INFO Renderizando 19 corte(s) com 2 worker(s)...
+2026-11-26 17:16:18,259 INFO    Corte 02 concluído
+2026-11-26 17:16:28,036 INFO    Corte 01 concluído
+2026-11-26 17:16:44,965 INFO    Corte 03 concluído
+2026-11-26 17:17:11,818 INFO    Corte 04 concluído
+2026-11-26 17:17:15,631 INFO    Corte 05 concluído
+2026-11-26 17:17:43,555 INFO    Corte 06 concluído
+2026-11-26 17:17:54,250 INFO    Corte 07 concluído
+2026-11-26 17:18:19,144 INFO    Corte 09 concluído
+2026-11-26 17:18:29,681 INFO    Corte 08 concluído
+2026-11-26 17:18:57,332 INFO    Corte 11 concluído
+2026-11-26 17:19:14,385 INFO    Corte 10 concluído
+2026-11-26 17:19:22,134 INFO    Corte 12 concluído
+2026-11-26 17:19:38,925 INFO    Corte 13 concluído
+2026-11-26 17:19:56,790 INFO    Corte 14 concluído
+2026-11-26 17:20:07,605 INFO    Corte 15 concluído
+2026-11-26 17:20:36,684 INFO    Corte 16 concluído
+2026-11-26 17:20:40,697 INFO    Corte 17 concluído
+2026-11-26 17:21:21,569 INFO    Corte 19 concluído
+2026-11-26 17:21:26,419 INFO    Corte 18 concluído
+2026-11-26 17:21:26,467 INFO Tempos: áudio: 85.0s | transcrição: 881.7s | seleção: 0.3s | renderização: 338.5s | total: 1305.4s
+2026-11-26 17:21:26,489 INFO    19 corte(s) gerado(s)
+2026-11-26 17:21:26,489 INFO Concluído: 1 vídeo(s) processado(s), 0 com erro.
+2026-11-26 17:41:25,785 INFO Configurações salvas em config.json.
+2026-11-26 17:41:27,215 INFO Carregando modelo Whisper (small)...
+2026-11-26 17:41:27,706 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 17:41:28,677 INFO [1/1] DEU TUDO ERRADO! - GRAND THEFT AUTO 6 - Parte 4 [5nH-mxgmmho].webm
+2026-11-26 17:41:28,678 INFO Extraindo áudio...
+2026-11-26 17:43:29,446 INFO Transcrevendo...
+2026-11-26 17:43:29,616 INFO Processing audio with duration 01:44:49.088
+2026-11-26 17:44:14,812 INFO Carregando modelo Whisper (small)...
+2026-11-26 17:44:15,502 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-26 17:44:16,785 INFO [1/1] DEU TUDO ERRADO! - GRAND THEFT AUTO 6 - Parte 4 [5nH-mxgmmho].webm
+2026-11-26 17:44:16,786 INFO Extraindo áudio...
+2026-11-26 17:55:27,845 INFO Renderizando 8 corte(s) com 2 worker(s)...
+2026-11-26 17:55:57,679 INFO    Corte 01 concluído
+2026-11-26 17:56:05,135 INFO    Corte 02 concluído
+2026-11-26 17:56:26,326 INFO    Corte 03 concluído
+2026-11-26 17:57:12,811 INFO    Corte 04 concluído
+2026-11-26 17:57:16,958 INFO    Corte 05 concluído
+2026-11-26 17:57:42,955 INFO    Corte 06 concluído
+2026-11-26 17:57:48,788 INFO    Corte 07 concluído
+2026-11-26 17:58:04,761 INFO    Corte 08 concluído
+2026-11-26 17:58:04,796 INFO Tempos: áudio: 120.4s | transcrição: 718.6s | seleção: 0.1s | renderização: 156.9s | total: 996.1s
+2026-11-26 17:58:04,798 INFO    8 corte(s) gerado(s)
+2026-11-29 01:37:44,834 INFO [1/1] Layout sem webcam: VAZOU A BUILD COMPLETA DO GTA 6 NO PC [97o0saSqiM8].webm
+2026-11-29 01:49:23,410 INFO [1/1] Layout sem webcam: VAZOU A BUILD COMPLETA DO GTA 6 NO PC [97o0saSqiM8].webm
+2026-11-29 01:55:20,083 INFO [1/1] Layout sem webcam: VAZOU A BUILD COMPLETA DO GTA 6 NO PC [97o0saSqiM8].webm
+2026-11-29 02:08:26,541 INFO [1/1] Layout: bombas.mp4
+2026-11-29 02:08:26,587 INFO Gerando layout vertical de bombas.mp4 (60.0 s)...
+2026-11-29 02:08:47,972 INFO Layout gerado: E:\cortes_automaticos\saida\layout\bombas_vertical.mp4
+2026-11-29 02:10:16,162 INFO [1/1] Layout: eu vou pular essa p vei - alanzoka (1080p).mp4
+2026-11-29 02:10:16,238 INFO Gerando layout vertical de eu vou pular essa p vei - alanzoka (1080p).mp4 (60.0 s)...
+2026-11-29 02:10:32,921 INFO Layout gerado: E:\cortes_automaticos\saida\layout\eu vou pular essa p vei - alanzoka (1080p)_vertical.mp4
+2026-11-29 02:11:39,190 INFO [1/1] Layout sem webcam: eu vou pular essa p vei - alanzoka (1080p).mp4

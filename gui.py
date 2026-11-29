@@ -11,6 +11,8 @@ from tkinter import ttk, filedialog, messagebox, Listbox, Text, StringVar
 import tkinter as tk
 
 import cortes  # reaproveita toda a lógica já testada
+from layout_sem_webcam import gerar_layout_sem_webcam
+
 
 BASE = cortes.BASE
 CONFIG_PATH = BASE / "config.json"
@@ -122,10 +124,14 @@ class App(tk.Tk):
 
         frm_acoes = ttk.Frame(self, padding=(10, 5))
         frm_acoes.grid(row=3, column=0, sticky="ew")
-        self.btn_iniciar = ttk.Button(frm_acoes, text="Iniciar", command=self.iniciar)
+        self.btn_iniciar = ttk.Button(frm_acoes, text="Cortes Auto Alanzoka", command=self.iniciar)
         self.btn_iniciar.pack(side="left", padx=(0, 5))
-        self.btn_layout = ttk.Button(frm_acoes, text="Gerar layout vertical", command=self.iniciar_layout)
+        self.btn_layout = ttk.Button(frm_acoes, text="Vertical Alanzoka", command=self.iniciar_layout)
         self.btn_layout.pack(side="left", padx=5)
+        self.btn_layout_sem_webcam = ttk.Button(frm_acoes, text="Vertical Geral",
+                                                command=self.iniciar_layout_sem_webcam)
+        self.btn_layout_sem_webcam.pack(side="left", padx=5)
+
 
         self.btn_cancelar = ttk.Button(frm_acoes, text="Cancelar (após o vídeo atual)",
                                        command=self.solicitar_cancelamento, state="disabled")
@@ -295,6 +301,48 @@ class App(tk.Tk):
             self.fila.put(("fim", f"Layout concluído: {ok} de {total} vídeo(s)."))
         except Exception:
             log.error("Erro geral na geração de layout.", exc_info=True)
+            self.fila.put(("fim", "Geração de layout interrompida por erro. Veja o log."))
+
+    def iniciar_layout_sem_webcam(self):
+        if self.trabalhando:
+            return
+        indices = self.lista.curselection()
+        if not indices:
+            messagebox.showwarning("Nenhum vídeo", "Selecione ao menos um vídeo na lista.")
+            return
+
+        videos = [self.videos[i] for i in indices]
+        cortes.SAIDA = Path(self.saida.get())
+        cortes.SAIDA.mkdir(parents=True, exist_ok=True)
+
+        self.cancelar.clear()
+        self.trabalhando = True
+        self._definir_estado()
+        self.barra["maximum"] = len(videos)
+        self.barra["value"] = 0
+        self.lbl_progresso.config(text="Iniciando layout sem webcam...")
+
+        threading.Thread(target=self._worker_layout_sem_webcam, args=(videos,), daemon=True).start()
+
+    def _worker_layout_sem_webcam(self, videos):
+        try:
+            total = len(videos)
+            ok = 0
+            for i, v in enumerate(videos, 1):
+                if self.cancelar.is_set():
+                    log.warning("Processamento cancelado pelo usuário.")
+                    break
+                self.fila.put(("progresso", i, total))
+                log.info("[%d/%d] Layout sem webcam: %s", i, total, v.name)
+                try:
+                    destino = cortes.SAIDA / f"{v.stem}_vertical.mp4"
+                    gerar_layout_sem_webcam(v, destino)
+                    ok += 1
+                except Exception:
+                    log.error("Falha em %s", v.name, exc_info=True)
+            self.fila.put(("fim", f"Layout sem webcam concluído: {ok} de {total} vídeo(s)."))
+        except Exception:
+            log.error("Erro geral na geração de layout sem webcam.", exc_info=True)
             self.fila.put(("fim", "Geração de layout interrompida por erro. Veja o log."))
 
 
