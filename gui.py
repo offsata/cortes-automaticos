@@ -124,6 +124,9 @@ class App(tk.Tk):
         frm_acoes.grid(row=3, column=0, sticky="ew")
         self.btn_iniciar = ttk.Button(frm_acoes, text="Iniciar", command=self.iniciar)
         self.btn_iniciar.pack(side="left", padx=(0, 5))
+        self.btn_layout = ttk.Button(frm_acoes, text="Gerar layout vertical", command=self.iniciar_layout)
+        self.btn_layout.pack(side="left", padx=5)
+
         self.btn_cancelar = ttk.Button(frm_acoes, text="Cancelar (após o vídeo atual)",
                                        command=self.solicitar_cancelamento, state="disabled")
         self.btn_cancelar.pack(side="left", padx=5)
@@ -253,6 +256,48 @@ class App(tk.Tk):
             log.error("Erro geral no processamento.", exc_info=True)
             self.fila.put(("fim", "Processamento interrompido por erro. Veja o log."))
 
+    def iniciar_layout(self):
+        if self.trabalhando:
+            return
+        indices = self.lista.curselection()
+        if not indices:
+            messagebox.showwarning("Nenhum vídeo", "Selecione ao menos um vídeo na lista.")
+            return
+
+        videos = [self.videos[i] for i in indices]
+        cortes.SAIDA = Path(self.saida.get())
+        cortes.SAIDA.mkdir(parents=True, exist_ok=True)
+
+        self.cancelar.clear()
+        self.trabalhando = True
+        self._definir_estado()
+        self.barra["maximum"] = len(videos)
+        self.barra["value"] = 0
+        self.lbl_progresso.config(text="Iniciando layout...")
+
+        threading.Thread(target=self._worker_layout, args=(videos,), daemon=True).start()
+
+    def _worker_layout(self, videos):
+        try:
+            total = len(videos)
+            ok = 0
+            for i, v in enumerate(videos, 1):
+                if self.cancelar.is_set():
+                    log.warning("Processamento cancelado pelo usuário.")
+                    break
+                self.fila.put(("progresso", i, total))
+                log.info("[%d/%d] Layout: %s", i, total, v.name)
+                try:
+                    cortes.gerar_layout_vertical(v)
+                    ok += 1
+                except Exception:
+                    log.error("Falha em %s", v.name, exc_info=True)
+            self.fila.put(("fim", f"Layout concluído: {ok} de {total} vídeo(s)."))
+        except Exception:
+            log.error("Erro geral na geração de layout.", exc_info=True)
+            self.fila.put(("fim", "Geração de layout interrompida por erro. Veja o log."))
+
+
     def solicitar_cancelamento(self):
         self.cancelar.set()
         self.btn_cancelar.config(state="disabled")
@@ -261,7 +306,9 @@ class App(tk.Tk):
     def _definir_estado(self):
         ocupado = self.trabalhando
         self.btn_iniciar.config(state="disabled" if ocupado else "normal")
+        self.btn_layout.config(state="disabled" if ocupado else "normal")
         self.btn_cancelar.config(state="normal" if ocupado else "disabled")
+
 
     def _processar_fila(self):
         while True:

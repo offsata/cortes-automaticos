@@ -163,6 +163,29 @@ def renderizar_corte(video, saida_mp4, geo, inicio, duracao, fps, layout=None) -
     finally:
         marca.unlink(missing_ok=True)
 
+def obter_duracao(video: Path) -> float:
+    """Retorna a duração total do vídeo em segundos."""
+    cmd = [
+        "ffprobe", "-v", "error",
+        "-show_entries", "format=duration",
+        "-of", "default=nw=1:nk=1", str(video),
+    ]
+    resultado = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    return float(resultado.stdout.strip())
+
+
+def gerar_layout_vertical(video: Path, saida: Path | None = None) -> Path:
+    """Aplica o layout vertical 9:16 (webcam, gameplay e marca d'água) sem cortar o vídeo."""
+    saida = saida or (SAIDA / "layout" / f"{video.stem}_vertical.mp4")
+    saida.parent.mkdir(parents=True, exist_ok=True)
+    duracao = obter_duracao(video)
+    fps = obter_fps(video)
+    log.info("Gerando layout vertical de %s (%.1f s)...", video.name, duracao)
+    renderizar_corte(video, saida, WEBCAM_CROP, 0.0, duracao, fps)
+    log.info("Layout gerado: %s", saida)
+    return saida
+
+
 
 
 

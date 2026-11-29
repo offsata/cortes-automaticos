@@ -12,10 +12,10 @@
   "padding_antes_s": 0.3,
   "padding_depois_s": 0.6,
   "webcam_crop": [
-    796,
-    530,
-    3031,
-    930
+    398,
+    266,
+    1516,
+    464
   ],
   "workers_render": 2,
   "beam_size": 1
