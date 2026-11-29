@@ -13,6 +13,9 @@ import tkinter as tk
 import cortes  # reaproveita toda a lógica já testada
 from layout_sem_webcam import gerar_layout_sem_webcam
 
+from cortes_geral import processar_video_geral
+
+
 
 BASE = cortes.BASE
 CONFIG_PATH = BASE / "config.json"
@@ -132,6 +135,11 @@ class App(tk.Tk):
                                                 command=self.iniciar_layout_sem_webcam)
         self.btn_layout_sem_webcam.pack(side="left", padx=5)
 
+        self.btn_cortes_geral = ttk.Button(frm_acoes, text="Cortes Auto Geral",
+                                           command=self.iniciar_cortes_geral)
+        self.btn_cortes_geral.pack(side="left", padx=5)
+
+
 
         self.btn_cancelar = ttk.Button(frm_acoes, text="Cancelar (após o vídeo atual)",
                                        command=self.solicitar_cancelamento, state="disabled")
@@ -233,6 +241,9 @@ class App(tk.Tk):
         self.cancelar.clear()
         self.trabalhando = True
         self._definir_estado()
+        self.btn_layout_sem_webcam.config(state="disabled" if ocupado else "normal")
+        self.btn_cortes_geral.config(state="disabled" if ocupado else "normal")
+
         self.barra["maximum"] = len(videos)
         self.barra["value"] = 0
         self.lbl_progresso.config(text="Iniciando...")
@@ -344,6 +355,54 @@ class App(tk.Tk):
         except Exception:
             log.error("Erro geral na geração de layout sem webcam.", exc_info=True)
             self.fila.put(("fim", "Geração de layout interrompida por erro. Veja o log."))
+
+    def iniciar_cortes_geral(self):
+        if self.trabalhando:
+            return
+        if not self.salvar_config():
+            return
+        indices = self.lista.curselection()
+        if not indices:
+            messagebox.showwarning("Nenhum vídeo", "Selecione ao menos um vídeo na lista.")
+            return
+
+        videos = [self.videos[i] for i in indices]
+        cortes.ENTRADA = Path(self.entrada.get())
+        cortes.SAIDA = Path(self.saida.get())
+        cortes.SAIDA.mkdir(parents=True, exist_ok=True)
+
+        self.cancelar.clear()
+        self.trabalhando = True
+        self._definir_estado()
+        self.barra["maximum"] = len(videos)
+        self.barra["value"] = 0
+        self.lbl_progresso.config(text="Iniciando cortes geral...")
+
+        threading.Thread(target=self._worker_cortes_geral, args=(videos,), daemon=True).start()
+
+    def _worker_cortes_geral(self, videos):
+        try:
+            log.info("Carregando modelo Whisper (%s)...", cortes.CFG["modelo_whisper"])
+            modelo = cortes.WhisperModel(cortes.CFG["modelo_whisper"], device="auto", compute_type="int8")
+            total = len(videos)
+            ok = 0
+            for i, v in enumerate(videos, 1):
+                if self.cancelar.is_set():
+                    log.warning("Processamento cancelado pelo usuário.")
+                    break
+                self.fila.put(("progresso", i, total))
+                log.info("[%d/%d] Cortes geral: %s", i, total, v.name)
+                try:
+                    n = processar_video_geral(v, modelo)
+                    log.info("   %d corte(s) gerado(s)", n)
+                    ok += 1
+                except Exception:
+                    log.error("Falha em %s", v.name, exc_info=True)
+            self.fila.put(("fim", f"Cortes geral concluído: {ok} de {total} vídeo(s) processado(s)."))
+        except Exception:
+            log.error("Erro geral nos cortes geral.", exc_info=True)
+            self.fila.put(("fim", "Processamento interrompido por erro. Veja o log."))
+        
 
 
     def solicitar_cancelamento(self):

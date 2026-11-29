@@ -466,3 +466,26 @@ TypeError: open() got an unexpected keyword argument 'metadata_errors'
 2026-11-29 02:10:16,238 INFO Gerando layout vertical de eu vou pular essa p vei - alanzoka (1080p).mp4 (60.0 s)...
 2026-11-29 02:10:32,921 INFO Layout gerado: E:\cortes_automaticos\saida\layout\eu vou pular essa p vei - alanzoka (1080p)_vertical.mp4
 2026-11-29 02:11:39,190 INFO [1/1] Layout sem webcam: eu vou pular essa p vei - alanzoka (1080p).mp4
+2026-11-29 02:26:08,130 INFO Configurações salvas em config.json.
+2026-11-29 02:26:09,452 INFO Carregando modelo Whisper (small)...
+2026-11-29 02:26:09,869 INFO HTTP Request: GET https://huggingface.co/api/models/Systran/faster-whisper-small/revision/main "HTTP/1.1 200 OK"
+2026-11-29 02:26:10,961 INFO [1/1] Cortes geral: VAZOU A BUILD COMPLETA DO GTA 6 NO PC [97o0saSqiM8].webm
+2026-11-29 02:26:10,961 INFO Extraindo áudio...
+2026-11-29 02:26:12,912 INFO Transcrevendo...
+2026-11-29 02:26:12,968 INFO Processing audio with duration 27:27.920
+2026-11-29 02:28:52,655 INFO Renderizando 13 corte(s) com 2 worker(s)...
+2026-11-29 02:29:29,161 INFO    Corte 01 concluído
+2026-11-29 02:29:39,624 INFO    Corte 03 concluído
+2026-11-29 02:29:50,445 INFO    Corte 02 concluído
+2026-11-29 02:30:02,245 INFO    Corte 04 concluído
+2026-11-29 02:30:04,322 INFO    Corte 05 concluído
+2026-11-29 02:30:27,783 INFO    Corte 06 concluído
+2026-11-29 02:30:28,313 INFO    Corte 07 concluído
+2026-11-29 02:30:47,193 INFO    Corte 08 concluído
+2026-11-29 02:30:59,571 INFO    Corte 09 concluído
+2026-11-29 02:31:09,427 INFO    Corte 10 concluído
+2026-11-29 02:31:19,231 INFO    Corte 11 concluído
+2026-11-29 02:31:32,625 INFO    Corte 13 concluído
+2026-11-29 02:31:43,535 INFO    Corte 12 concluído
+2026-11-29 02:31:43,571 INFO Tempo total: 332.6 s
+2026-11-29 02:31:43,584 INFO    13 corte(s) gerado(s)
